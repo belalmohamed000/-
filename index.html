@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جمعية مهر الجنة الخيرية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0d5c2e;
+            --secondary: #d4af37;
+            --dark: #333;
+            --light: #f4f4f4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+            scroll-behavior: smooth;
+        }
+
+        /* النافبار */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul li a { text-decoration: none; color: var(--dark); font-weight: 700; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* الهيرو */
+        .hero {
+            background: linear-gradient(rgba(13, 92, 46, 0.8), rgba(13, 92, 46, 0.8)), 
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        section { padding: 60px 5%; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--primary); margin-bottom: 40px; }
+
+        /* من نحن */
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .about-text h3 { color: var(--primary); margin-bottom: 15px; }
+        .about-image img { width: 100%; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        /* معرض الأنشطة */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: 15px; height: 250px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 92, 46, 0.8); color: #fff;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; transition: 0.4s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* تواصل معنا */
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input, textarea { padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit; }
+        .btn-submit { background: var(--primary); color: #fff; border: none; padding: 12px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-submit:hover { background: #084321; }
+        .contact-map iframe { width: 100%; height: 250px; border-radius: 15px; border: none; }
+        .address-box { margin-top: 20px; background: var(--light); padding: 20px; border-radius: 10px; }
+        .address-item { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
+
+        /* المودال */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); overflow-y: auto; padding-top: 50px; }
+        .modal-content { background: #fff; margin: auto; padding: 20px; width: 90%; max-width: 1000px; border-radius: 15px; position: relative; }
+        .close-modal { position: absolute; top: 10px; left: 20px; font-size: 30px; cursor: pointer; color: var(--dark); }
+        .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .album-grid img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+
+        footer { background: var(--dark); color: #fff; text-align: center; padding: 20px; margin-top: 40px; }
+
+        @media (max-width: 768px) { .about-content, .contact-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+   <header>
+    <nav>
+        <a href="#" class="logo">
+            <img src="imge/logo.png" alt="لوجو جمعية مهر الجنة" style="width: 40px; height: auto; vertical-align: middle; margin-left: 10px;">
+            <span>مهر الجنة</span>
+        </a>
+        <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#gallery">أنشطتنا</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <section id="home" class="hero">
+        <h1>جمعية مهر الجنة الخيرية</h1>
+        <p>معاً نصنع الفرق في حياة الآخرين</p>
+    </section>
+
+    <section id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: right; margin-right: 0;">من نحن؟</h2>
+                <h3>إشهار رقم 4195 لسنة 2021</h3>
+                <p>نحن مؤسسة خيرية تهدف إلى خدمة المجتمع وتطويره من خلال مجموعة من الأنشطة التنموية والخيرية التي تستهدف الأسر الأكثر احتياجاً.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=600&q=60" alt="عن الجمعية">
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">معرض أنشطتنا</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openAlbum('food')">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=60" alt="الإطعام">
+                <div class="gallery-overlay"><h3>الإطعام</h3><p>عرض الألبوم</p></div>
+            </div>
+            <div class="gallery-item" onclick="openAlbum('hajj')">
+                <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=500&q=60" alt="حج">
+                <div class="gallery-overlay"><h3>تيسير الحج والعمرة</h3><p>عرض الألبوم</p></div>
+            </div>
+            <div class="gallery-item" onclick="openAlbum('health')">
+                <img src="https://images.unsplash.com/photo-1505751172107-573967a465ce?auto=format&fit=crop&w=500&q=60" alt="صحة">
+                <div class="gallery-overlay"><h3>اللجنة الصحية</h3><p>عرض الألبوم</p></div>
+            </div>
+            <div class="gallery-item" onclick="openAlbum('water')">
+                <img src="https://images.unsplash.com/photo-1548936568-3f56e97eb05f?auto=format&fit=crop&w=500&q=60" alt="ماء">
+                <div class="gallery-overlay"><h3>سقيا الماء</h3><p>عرض الألبوم</p></div>
+            </div>
+            <div class="gallery-item" onclick="openAlbum('family')">
+                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=500&q=60" alt="أسر">
+                <div class="gallery-overlay"><h3>الأسر المنتجة</h3><p>عرض الألبوم</p></div>
+            </div>
+            <div class="gallery-item" onclick="openAlbum('events')">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=500&q=60" alt="أنشطة">
+                <div class="gallery-overlay"><h3>الأنشطة</h3><p>عرض الألبوم</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">تواصل معنا</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3412.8687707324464!2d29.9392!3d31.1965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDExJzQ3LjQiTiAyOcKwNTYnMjEuMSJF!5e0!3m2!1sar!2seg!4v1640000000000!5m2!1sar!2seg"></iframe>
+                </div>
+                <div class="address-box">
+                    <div class="address-item"><i class="fas fa-building"></i> <div><strong>المقر:</strong> أبيس الأولى - الأرض الجديدة</div></div>
+                    <div class="address-item"><i class="fas fa-map-marker-alt"></i> <div><strong>الفرع:</strong> الحضرة الجديدة - ش الإمام الذهبي</div></div>
+                    <div class="address-item"><i class="fas fa-envelope"></i> <div>mahrelgana620@gmail.com</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="albumModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAlbum()">&times;</span>
+            <h2 id="albumTitle" style="color: var(--primary); text-align: center;"></h2>
+            <div id="albumPhotos" class="album-grid"></div>
+        </div>
+    </div>
+
+    <footer><p>جميع الحقوق محفوظة © جمعية مهر الجنة 2021</p></footer>
+
+    <script>
+        const albums = {
+            'food': { 
+            title: 'ألبوم الإطعام', 
+            photos: [
+                'صور الإطعام/pngegg (7).png',
+             'صور الإطعام/images.jfif',
+        ] 
+        },
+            'hajj': { title: 'ألبوم تيسير الحج والعمرة', photos: ['https://via.placeholder.com/300'] },
+            'health': { title: 'ألبوم اللجنة الصحية', photos: ['https://via.placeholder.com/300'] },
+            'water': { title: 'ألبوم سقيا الماء', photos: ['https://via.placeholder.com/300'] },
+            'family': { title: 'ألبوم الأسر المنتجة', photos: ['https://via.placeholder.com/300'] },
+            'events': { title: 'ألبوم الأنشطة', photos: ['https://via.placeholder.com/300'] }
+        };
+
+        function openAlbum(type) {
+            const album = albums[type];
+            document.getElementById('albumTitle').innerText = album.title;
+            const container = document.getElementById('albumPhotos');
+            container.innerHTML = '';
+            album.photos.forEach(url => {
+                const img = document.createElement('img');
+                img.src = url;
+                container.appendChild(img);
+            });
+            document.getElementById('albumModal').style.display = "block";
+        }
+
+        function closeAlbum() { document.getElementById('albumModal').style.display = "none"; }
+        window.onclick = function(event) { if (event.target == document.getElementById('albumModal')) closeAlbum(); }
+    </script>
+</body>
+</html>
